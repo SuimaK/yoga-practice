@@ -1,5 +1,5 @@
 // Generated from resource content hashes by scripts/build.cjs.
-const CACHE='yoga-'+"834e7d92f94856cc";const RESOURCES=["./","./app.js","./apple-touch-icon.png","./boot.js","./config.js","./content-core.js","./content-ui.js","./data.js","./engine.js","./favicon-32.png","./favicon.ico","./gym-core.js","./gym-pack.schema.json","./gym.js","./history-store.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./mars-archive.schema.json","./mars-core.js","./mars.js","./poses.js","./routine.js","./speech.js","./storage.js","./style.css","./timer.js","./updates.js","./yoga-pack.schema.json"];
+const CACHE='yoga-'+"2c55dfe42c41f775";const RESOURCES=["./","./app.js","./apple-touch-icon.png","./boot.js","./config.js","./content-core.js","./content-ui.js","./data.js","./engine.js","./favicon-32.png","./favicon.ico","./gym-core.js","./gym-pack.schema.json","./gym.js","./history-store.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./mars-archive.schema.json","./mars-core.js","./mars.js","./poses.js","./routine.js","./speech.js","./storage.js","./style.css","./timer.js","./updates.js","./yoga-pack.schema.json"];
 
 // Upgrade only: move legacy cached content into the device's private database.
 // A fresh installation has no legacy cache and receives no program content.
