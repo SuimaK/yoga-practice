@@ -1,5 +1,5 @@
-// Generated from resource content hashes by scripts/build.cjs.
-const CACHE='yoga-'+"2c55dfe42c41f775";const RESOURCES=["./","./app.js","./apple-touch-icon.png","./boot.js","./config.js","./content-core.js","./content-ui.js","./data.js","./engine.js","./favicon-32.png","./favicon.ico","./gym-core.js","./gym-pack.schema.json","./gym.js","./history-store.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./mars-archive.schema.json","./mars-core.js","./mars.js","./poses.js","./routine.js","./speech.js","./storage.js","./style.css","./timer.js","./updates.js","./yoga-pack.schema.json"];
+// Generated from resource content and worker source hashes.
+const CACHE='yoga-99b26ce325bd705d';const RESOURCES=["./","./app.js","./apple-touch-icon.png","./boot.js","./config.js","./content-core.js","./content-ui.js","./data.js","./engine.js","./favicon-32.png","./favicon.ico","./gym-core.js","./gym-pack.schema.json","./gym.js","./history-store.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./mars-archive.schema.json","./mars-core.js","./mars.js","./poses.js","./repair.css","./repair.html","./repair.js","./routine.js","./speech.js","./storage.js","./style.css","./timer.js","./updates.js","./yoga-pack.schema.json"];
 
 // Upgrade only: move legacy cached content into the device's private database.
 // A fresh installation has no legacy cache and receives no program content.
@@ -14,7 +14,36 @@ async function migrateLegacyContent(){
  }
 }
 
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(async cache=>{for(const url of RESOURCES){const response=await fetch(new Request(url,{cache:'reload'}));if(!response.ok)throw Error('Missing resource: '+url);await cache.put(url,response)}await migrateLegacyContent()}))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&(key.startsWith('yoga-')||key.startsWith('yoga27-'))).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
-self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});
-self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;const url=new URL(event.request.url);url.search='';const root=new URL('./',self.location.href).pathname;const isNavigation=event.request.mode==='navigate'&&(url.pathname===root||url.pathname===root+'index.html');const key=isNavigation?'./index.html':url.pathname;event.respondWith(caches.open(CACHE).then(async cache=>{const cached=await cache.match(key);if(cached)return cached;return fetch(event.request)}))});
+
+const APP_ROOT=new URL('./',self.location.href);
+const STATIC_PATHS=new Set(RESOURCES.map(p=>new URL(p,APP_ROOT).pathname));
+const SHELL_PATH=new URL('index.html',APP_ROOT).pathname;
+const MIGRATION_KEY=new URL('__mars_cache_migration__',APP_ROOT).href;
+function shellPath(path){return path===APP_ROOT.pathname||path===SHELL_PATH}
+function expectedMarker(path){return shellPath(path)?'name="mars-shell"':path===new URL('repair.html',APP_ROOT).pathname?'name="mars-repair"':null}
+function cacheKey(path){return new URL(shellPath(path)?'index.html':path,APP_ROOT).href}
+async function safeCacheResponse(response,path){
+ if(!response||!response.ok||response.type==='opaque'||response.type==='opaqueredirect')throw Error('Uncacheable response');
+ if(response.url){const final=new URL(response.url);if(final.origin!==self.location.origin||final.pathname!==path&&!(shellPath(path)&&shellPath(final.pathname)))throw Error('Authentication or unexpected resource redirect')}
+ const marker=expectedMarker(path),headers=new Headers(response.headers),type=headers.get('content-type')||'',body=await response.arrayBuffer();
+ if(marker){const text=new TextDecoder().decode(body);if(!type.toLowerCase().includes('text/html')||!text.includes(marker))throw Error('Not the application document')}
+ else if(type.toLowerCase().includes('text/html'))throw Error('HTML cannot replace an application asset');
+ for(const name of ['content-encoding','content-length','location'])headers.delete(name);
+ // A new Response removes fetch URL/redirect metadata that Safari rejects on navigation.
+ return new Response(body,{status:response.status,statusText:response.statusText,headers});
+}
+async function cachedResponse(cache,path){const key=cacheKey(path),response=await cache.match(key);if(!response)return null;try{return await safeCacheResponse(response,path)}catch{await cache.delete(key);return null}}
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const resource of RESOURCES){const url=new URL(resource,APP_ROOT),response=await fetch(new Request(url.href,{cache:'reload',credentials:'same-origin',redirect:'follow'}));await cache.put(cacheKey(url.pathname),await safeCacheResponse(response,url.pathname))}let keepLegacy=false;try{await migrateLegacyContent()}catch{keepLegacy=true}await cache.put(MIGRATION_KEY,new Response(JSON.stringify({keepLegacy}),{headers:{'content-type':'application/json'}}))})())});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE),status=await cache.match(MIGRATION_KEY);let keepLegacy=true;try{keepLegacy=(await status.json()).keepLegacy!==false}catch{}if(!keepLegacy)await Promise.all((await caches.keys()).filter(key=>key!==CACHE&&(key.startsWith('yoga-')||key.startsWith('yoga27-'))).map(key=>caches.delete(key)));await self.clients.claim()})())});
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();if(event.data?.type==='MARS_WORKER_INFO')event.ports?.[0]?.postMessage({version:'0.4.1',safeNavigation:true})});
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin)return;
+ const navigation=request.mode==='navigate'&&shellPath(url.pathname);
+ // Let the browser own sign-in/callback routes and all routes outside the static application.
+ if(!navigation&&!STATIC_PATHS.has(url.pathname))return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE);
+  if(navigation){try{const response=await fetch(request);if(response.type==='opaqueredirect')return response;if(response.ok){try{const clean=await safeCacheResponse(response.clone(),url.pathname);await cache.put(cacheKey(url.pathname),clean.clone());return clean}catch{}}if(response.redirected&&response.url)return Response.redirect(response.url,302);if(response.status>=500){const saved=await cachedResponse(cache,url.pathname);if(saved)return saved}return response}catch(error){const saved=await cachedResponse(cache,url.pathname);if(saved)return saved;throw error}}
+  const saved=await cachedResponse(cache,url.pathname);if(saved)return saved;
+  const response=await fetch(request);try{const clean=await safeCacheResponse(response.clone(),url.pathname);await cache.put(cacheKey(url.pathname),clean.clone());return clean}catch{return response}
+ })());
+});
