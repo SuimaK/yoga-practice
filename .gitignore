@@ -1,0 +1,6 @@
+node_modules/
+.openai/sites-*
+*.tar.gz
+*.bundle
+private-content/
+*.private.json

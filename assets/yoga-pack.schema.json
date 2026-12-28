@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local yoga content pack 1.0.0",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "privateOnly",
+    "id",
+    "version",
+    "media"
+  ],
+  "properties": {
+    "format": {
+      "const": "mars.private.yoga-pack"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "privateOnly": {
+      "const": true
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "catalog": {
+      "type": "object"
+    },
+    "routines": {
+      "type": "object"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^data:(image/(png|jpeg|webp)|application/pdf);base64,[A-Za-z0-9+/=]+$"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "catalog"
+      ],
+      "not": {
+        "required": [
+          "routines"
+        ]
+      }
+    },
+    {
+      "required": [
+        "routines"
+      ],
+      "not": {
+        "required": [
+          "catalog"
+        ]
+      }
+    }
+  ]
+}

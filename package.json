@@ -1,0 +1,16 @@
+{
+  "name": "mars-yoga-practice",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.1.0"
+  }
+}

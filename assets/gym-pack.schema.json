@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local private gym content pack 1.0.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "format",
+    "privateOnly",
+    "program",
+    "exerciseLibrary",
+    "routines",
+    "sources"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "format": {
+      "const": "mars.private.gym-content-draft"
+    },
+    "privateOnly": {
+      "const": true
+    },
+    "program": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "title",
+        "durationWeeks",
+        "sessionsPerWeek",
+        "minRestBetweenSessionsHours",
+        "estimatedMinutes",
+        "alternation",
+        "generalRules",
+        "progression"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "durationWeeks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 52
+        },
+        "sessionsPerWeek": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "minRestBetweenSessionsHours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimatedMinutes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            {
+              "type": "object",
+              "required": [
+                "min",
+                "max"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1440
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1440
+                }
+              }
+            }
+          ]
+        },
+        "alternation": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+          }
+        },
+        "generalRules": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "progression": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "weeks",
+              "setCap",
+              "repsInReserve"
+            ],
+            "properties": {
+              "weeks": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 52
+                }
+              },
+              "setCap": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "repsInReserve": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "min",
+                      "max"
+                    ],
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                ]
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 10000
+              }
+            }
+          }
+        }
+      }
+    },
+    "exerciseLibrary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "equipment",
+          "muscles",
+          "instructions",
+          "sourceIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "englishName": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "equipment": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 10000
+            }
+          },
+          "muscles": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 10000
+            }
+          },
+          "instructions": {
+            "type": "object",
+            "required": [
+              "setup",
+              "steps",
+              "breathing",
+              "backAdaptation",
+              "commonErrors",
+              "easierOption"
+            ],
+            "properties": {
+              "setup": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              },
+              "steps": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              },
+              "backAdaptation": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              },
+              "commonErrors": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              },
+              "breathing": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "easierOption": {
+                "type": "string",
+                "maxLength": 10000
+              }
+            }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+            }
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "dataUrl"
+              ],
+              "properties": {
+                "dataUrl": {
+                  "type": "string",
+                  "pattern": "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$"
+                },
+                "alt": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "routines": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "title",
+          "blocks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 10000
+                },
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "exerciseId",
+                      "type"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+                      },
+                      "exerciseId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]{0,199}$"
+                      },
+                      "type": {
+                        "enum": [
+                          "time",
+                          "reps"
+                        ]
+                      },
+                      "side": {
+                        "enum": [
+                          "both",
+                          "each",
+                          "left",
+                          "right"
+                        ]
+                      },
+                      "sets": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "min",
+                              "max"
+                            ],
+                            "properties": {
+                              "min": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reps": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "min",
+                              "max"
+                            ],
+                            "properties": {
+                              "min": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "durationSeconds": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 86400
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "min",
+                              "max"
+                            ],
+                            "properties": {
+                              "min": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 86400
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 86400
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "restSeconds": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3600
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "min",
+                              "max"
+                            ],
+                            "properties": {
+                              "min": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 3600
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 3600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "holdSeconds": {
+                        "oneOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 3600
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "min",
+                              "max"
+                            ],
+                            "properties": {
+                              "min": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 3600
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 3600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "type": {
+                              "const": "time"
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "durationSeconds"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "type": {
+                              "const": "reps"
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "reps"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "putAwayMatAfter": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    }
+  }
+}

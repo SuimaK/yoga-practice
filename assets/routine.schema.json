@@ -1,0 +1,457 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yoga practice routine v2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "titleRu": {
+      "type": "string"
+    },
+    "subtitleRu": {
+      "type": "string"
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "durationIsEstimate": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file",
+        "pageCount"
+      ],
+      "additionalProperties": false
+    },
+    "equipmentRu": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "goalsRu": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "medicalClearanceRequired": {
+          "type": "boolean"
+        },
+        "preStartRu": {
+          "type": "string"
+        },
+        "stopRu": {
+          "type": "string"
+        },
+        "emergencyRu": {
+          "type": "string"
+        },
+        "excludedRu": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alignmentRu": {
+          "type": "string"
+        },
+        "frequencyRu": {
+          "type": "string"
+        },
+        "disclaimerRu": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "medicalClearanceRequired",
+        "preStartRu",
+        "stopRu",
+        "emergencyRu",
+        "excludedRu",
+        "alignmentRu",
+        "frequencyRu",
+        "disclaimerRu"
+      ],
+      "additionalProperties": false
+    },
+    "vinyasaAlignmentRu": {
+      "type": "string"
+    },
+    "seatedNotesRu": {
+      "type": "string"
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "titleRu": {
+            "type": "string"
+          },
+          "budgetSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "exerciseIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notesRu": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "titleRu",
+          "budgetSeconds",
+          "exerciseIds",
+          "notesRu"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "titleRu": {
+            "type": "string"
+          },
+          "subtitleRu": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "exercise",
+              "asana",
+              "sequence"
+            ]
+          },
+          "dose": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "enum": [
+                  "reps",
+                  "breaths",
+                  "cycles",
+                  "seconds",
+                  "rounds"
+                ]
+              },
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "perSide": {
+                "type": "boolean"
+              },
+              "labelRu": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "unit",
+              "min",
+              "max",
+              "perSide",
+              "labelRu"
+            ],
+            "additionalProperties": false
+          },
+          "instructionsRu": {
+            "type": "string"
+          },
+          "budgetSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourcePage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requiresNeckClearance": {
+            "type": "boolean"
+          },
+          "voiceCueRu": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alignmentRu": {
+            "type": "string",
+            "minLength": 1
+          },
+          "breathingRu": {
+            "type": "string",
+            "minLength": 1
+          },
+          "errorsRu": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "adaptationRu": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "holdSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "methodSources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "protocol": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "labelRu": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "assetId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "breath": {
+                  "enum": [
+                    "inhale",
+                    "exhale",
+                    "free",
+                    "exhale_hold"
+                  ]
+                },
+                "unit": {
+                  "enum": [
+                    "phase",
+                    "breaths"
+                  ]
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "estimatedSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600
+                },
+                "instructionsRu": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "voiceCueRu": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "side": {
+                  "enum": [
+                    "right",
+                    "left",
+                    null
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "labelRu",
+                "assetId",
+                "breath",
+                "unit",
+                "min",
+                "max",
+                "estimatedSeconds",
+                "instructionsRu",
+                "voiceCueRu",
+                "side"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "titleRu",
+          "subtitleRu",
+          "kind",
+          "dose",
+          "instructionsRu",
+          "budgetSeconds",
+          "assetIds",
+          "sourcePage",
+          "requiresNeckClearance",
+          "voiceCueRu",
+          "alignmentRu",
+          "breathingRu",
+          "errorsRu",
+          "adaptationRu",
+          "sets",
+          "holdSeconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "altRu": {
+            "type": "string"
+          },
+          "sourcePage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "altRu",
+          "sourcePage",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selectionTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "durationLabel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "heroTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summaryRu": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "locale",
+    "titleRu",
+    "subtitleRu",
+    "durationSeconds",
+    "durationIsEstimate",
+    "source",
+    "equipmentRu",
+    "goalsRu",
+    "safety",
+    "vinyasaAlignmentRu",
+    "seatedNotesRu",
+    "blocks",
+    "exercises",
+    "assets",
+    "version",
+    "selectionTitle",
+    "durationLabel",
+    "heroTitle",
+    "summaryRu"
+  ],
+  "additionalProperties": false
+}
